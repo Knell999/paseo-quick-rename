@@ -21,14 +21,28 @@ Paseo에서 워크스페이스와 현재 탭의 표시 이름을 키보드로 �
 ## 설치 전 확인
 
 - Paseo 앱과 데몬 모두 **0.21.5 이상**이 필요합니다.
-- 워크스페이스를 관리하는 컴퓨터(데몬 호스트)에 Git과 Node.js/npm을 준비합니다. 터미널에서 `paseo --version`, `git --version`, `node --version`, `npm --version`으로 확인할 수 있습니다.
+- 워크스페이스를 관리하는 컴퓨터(데몬 호스트)에 Git과 Node.js/npm을 준비합니다. 데몬이 실행되는 환경의 `PATH`에서 `git`과 `npm`을 찾을 수 있어야 합니다.
 - Paseo의 **설정 → 플러그인**에서 대상 호스트의 **플러그인 활성화**를 켭니다. 여러 기기가 같은 데몬에 연결된다면 그 데몬에 한 번만 설치하면 됩니다.
 
 > Paseo 플러그인은 데몬 사용자의 권한으로 실행됩니다. 설치 전 [서버 코드](index.server.ts)와 [플러그인 설정](paseo-plugin.json)을 확인하세요.
 
 ## 설치
 
-데몬 호스트에서 플러그인을 보관할 폴더로 이동한 후 다음 명령을 실행합니다.
+### GitHub에서 바로 설치 (권장)
+
+데몬 호스트의 터미널에서 다음 명령을 실행합니다.
+
+```sh
+paseo plugin install github:Knell999/paseo-quick-rename
+```
+
+앱에서 설치하려면 **설정 → 플러그인 → 플러그인 소스(Plugin source)**에 `github:Knell999/paseo-quick-rename`을 입력하고 **플러그인 설치(Install plugin)**를 선택합니다. 두 방법 중 하나만 사용하세요.
+
+GitHub에서 설치하거나 업데이트할 때 Paseo가 `npm ci --omit=dev --ignore-scripts`를 실행합니다. 이 명령은 `package-lock.json`에 고정된 실행용 패키지만 설치하며 패키지의 설치 스크립트는 실행하지 않습니다.
+
+### 로컬 폴더에서 설치 (개발용)
+
+소스 코드를 직접 수정하려면 아래 방법을 사용하세요. 같은 데몬에 `quick-rename`이 이미 설치되어 있다면 기존 설치 방식에 맞춰 [업데이트](#업데이트)하세요.
 
 ```sh
 git clone https://github.com/Knell999/paseo-quick-rename.git
@@ -38,7 +52,7 @@ npm run typecheck
 paseo plugin install .
 ```
 
-`npm ci`는 탭 이름 변경에 필요한 `@getpaseo/client` 등 `package-lock.json`에 지정된 패키지를 설치합니다. Paseo가 이 폴더에서 플러그인을 직접 불러오므로 설치 후에도 폴더를 유지하세요.
+Paseo가 이 폴더에서 플러그인을 직접 불러오므로 설치 후에도 폴더를 유지하세요.
 
 ### 설치 확인
 
@@ -50,7 +64,13 @@ paseo plugin ls quick-rename
 
 ## 업데이트
 
-설치한 `paseo-quick-rename` 폴더에서 실행합니다.
+**GitHub에서 바로 설치한 경우** 다음 명령으로 변경 사항을 확인하고 업데이트를 승인합니다.
+
+```sh
+paseo plugin update quick-rename
+```
+
+**로컬 폴더에서 설치한 경우** `paseo-quick-rename` 폴더에서 실행합니다.
 
 ```sh
 git pull --ff-only
@@ -63,6 +83,7 @@ paseo plugin reload quick-rename
 
 | 증상 | 확인할 사항 |
 | --- | --- |
+| GitHub 설치 중 `npm`을 찾지 못함 | 데몬 호스트에서 `npm --version`을 확인하고 데몬이 사용하는 `PATH`에 npm 설치 경로가 있는지 확인합니다. |
 | `disabled`로 표시됨 | **설정 → 플러그인**에서 플러그인 전체와 **빠른 이름 변경 (Quick Rename)**이 모두 활성화되어 있는지 확인합니다. |
 | `failed`로 표시됨 | `paseo plugin logs quick-rename`으로 오류를 확인하고 앱과 데몬의 버전을 확인합니다. |
 | 단축키가 작동하지 않음 | **설정 → 단축키**에서 다른 동작과 키 조합이 겹치는지 확인합니다. |

@@ -1,0 +1,6 @@
+{
+  "id": "quick-rename",
+  "name": "빠른 이름 변경 (Quick Rename)",
+  "description": "Ctrl+Alt+R로 워크스페이스 이름을, Ctrl+Alt+N으로 현재 에이전트 또는 터미널 탭 이름을 변경합니다.",
+  "requirements": { "paseo": ">=0.21.5", "app": ">=0.21.5" }
+}

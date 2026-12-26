@@ -56,8 +56,8 @@ for(const key of ["addScreen","addSidebarFooterItem","addAction","addKeybinding"
 const cleanup=plugin.default(client);
 const {"addAction:rename":action,"addKeybinding:rename":binding,"addSidebarFooterItem:dialog":host,
   "addScreen:rename":screen,"addAction:rename-tab":tabAction,"addKeybinding:rename-tab":tabBinding}=registrations;
-assert.deepEqual(binding,{action:action.id,combo:"Ctrl+Alt+R"});
-assert.deepEqual(tabBinding,{action:tabAction.id,combo:"Ctrl+Alt+N"});
+assert.deepEqual(binding,{action:action.id,combo:"Mod+Alt+R"});
+assert.deepEqual(tabBinding,{action:tabAction.id,combo:"Mod+Alt+N"});
 assert.equal(tabAction.context,"workspace");
 assert.equal(action.context,"workspace");
 const props={theme:{colors:{foreground:"#eee",surface0:"#111"}},layout:{compact:false},host:{id:"local"}};

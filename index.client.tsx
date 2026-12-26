@@ -143,7 +143,7 @@ export default function contribute(client: PluginClientContext) {
     id: "rename-tab", title: tabTitle, context: "workspace",
     run: ctx => open(ctx, ctx.workspaceLayout.get().focusedTabId ?? ""),
   });
-  const binding = client.addKeybinding({ action: "rename", combo: "Ctrl+Alt+R" });
-  const tabBinding = client.addKeybinding({ action: "rename-tab", combo: "Ctrl+Alt+N" });
+  const binding = client.addKeybinding({ action: "rename", combo: "Mod+Alt+R" });
+  const tabBinding = client.addKeybinding({ action: "rename-tab", combo: "Mod+Alt+N" });
   return () => { tabBinding(); binding(); tabAction(); action(); host(); screen(); };
 }

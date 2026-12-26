@@ -1,7 +1,7 @@
 {
   "id": "quick-rename",
   "name": "빠른 이름 변경 (Quick Rename)",
-  "description": "Ctrl+Alt+R로 워크스페이스 이름을, Ctrl+Alt+N으로 현재 에이전트 또는 터미널 탭 이름을 변경합니다.",
+  "description": "워크스페이스와 현재 탭의 이름을 변경합니다. macOS에서는 ⌘⌥R과 ⌘⌥N, Windows와 Linux에서는 Ctrl+Alt+R과 Ctrl+Alt+N을 사용합니다.",
   "build": [["npm", "ci", "--omit=dev", "--ignore-scripts"]],
   "requirements": { "paseo": ">=0.21.5", "app": ">=0.21.5" }
 }
